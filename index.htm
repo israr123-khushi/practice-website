@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Finder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1d2671;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #1d2671;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c33764;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            text-align: left;
+            background: #f4f6ff;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 5px solid #1d2671;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Result Finder</h2>
+
+    <input type="text" id="searchName" placeholder="Enter student name">
+
+    <br>
+
+    <button onclick="checkResult()">Check Result</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+"use strict";
+
+let students = [
+    {
+        name: "Israr",
+        rollNo: "FA21-CSE-012",
+        marks: {
+            html: 80,
+            css: 75,
+            javascript: 70
+        }
+    },
+    {
+        name: "Ali",
+        rollNo: "FA21-CSE-013",
+        marks: {
+            html: 90,
+            css: 85,
+            javascript: 88
+        }
+    },
+    {
+        name: "Ahmed",
+        rollNo: "FA21-CSE-014",
+        marks: {
+            html: 45,
+            css: 50,
+            javascript: 40
+        }
+    }
+];
+
+function checkResult() {
+    let searchName = document.getElementById("searchName").value;
+    let output = document.getElementById("output");
+
+    let foundStudent = null;
+
+    for (let i = 0; i < students.length; i++) {
+        if (students[i].name.toLowerCase() === searchName.toLowerCase()) {
+            foundStudent = students[i];
+            break;
+        }
+    }
+
+    if (foundStudent === null) {
+        output.innerHTML = "<p class='error'>Student not found!</p>";
+        return;
+    }
+
+    let total =
+        foundStudent.marks.html +
+        foundStudent.marks.css +
+        foundStudent.marks.javascript;
+
+    let percentage = total / 300 * 100;
+
+    let status = "";
+
+    if (percentage >= 50) {
+        status = "<span class='pass'>Pass</span>";
+    } else {
+        status = "<span class='fail'>Fail</span>";
+    }
+
+    let result = "";
+
+    result += "<div class='result-box'>";
+    result += "<h3>" + foundStudent.name + "</h3>";
+    result += "Roll No: " + foundStudent.rollNo + "<br><br>";
+
+    result += "HTML: " + foundStudent.marks.html + "<br>";
+    result += "CSS: " + foundStudent.marks.css + "<br>";
+    result += "JavaScript: " + foundStudent.marks.javascript + "<br><br>";
+
+    result += "Total Marks: " + total + "/300<br>";
+    result += "Percentage: " + percentage.toFixed(2) + "%<br>";
+    result += "Status: " + status;
+    result += "</div>";
+
+    output.innerHTML = result;
+}
+</script>
+
+</body>
+</html>
